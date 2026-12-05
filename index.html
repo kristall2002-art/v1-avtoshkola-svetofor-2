@@ -22,7 +22,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231f5fa8%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%225%22%20fill%3D%22%23ffc54d%22/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');try{var _i=parseInt(localStorage.getItem('nb_fs2'),10),_f=[1,1.15,1.3,1.5][_i];if(_f)document.documentElement.style.setProperty('--fs',_f)}catch(e){}</script>
 <style id="hero-timing">:root{--hero-d:1.2s}</style>
-<link rel="preload" as="image" href="img/hero-poster.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-poster.jpg?v=4" fetchpriority="high">
 <!-- шрифты лежат внутри сайта: Google Fonts у российской аудитории режется -->
 <style>
 @font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-400-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}
@@ -813,8 +813,8 @@ html[data-theme="dark"] .vu{box-shadow:0 22px 40px -16px rgba(0,0,0,.75),inset 0
 <!-- 1. HOME -->
     <section class="sec sec-hero active" id="home" data-title="nav_home">
       <div class="hero-bg" aria-hidden="true">
-        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg" disablepictureinpicture tabindex="-1"></video>
-        <script>(function(){var v=document.getElementById('heroVideo');if(!v)return;var c=navigator.connection;if((window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)||(c&&c.saveData)){v.removeAttribute('autoplay');return}v.src=(window.matchMedia&&matchMedia('(max-width:768px)').matches)?'img/hero-video-mobile.mp4':'img/hero-video.mp4'})();</script>
+        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg?v=4" disablepictureinpicture tabindex="-1"></video>
+        <script>(function(){var v=document.getElementById('heroVideo');if(!v)return;var c=navigator.connection;if((window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)||(c&&c.saveData)){v.removeAttribute('autoplay');return}v.src=(window.matchMedia&&matchMedia('(max-width:768px)').matches)?'img/hero-video-mobile.mp4?v=4':'img/hero-video.mp4?v=4'})();</script>
         <canvas class="hero-clouds" id="heroClouds"></canvas>
       </div>
       <div class="sec-scroll"><div class="wrap">
