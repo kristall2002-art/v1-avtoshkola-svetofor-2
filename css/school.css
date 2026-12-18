@@ -267,3 +267,28 @@ html[data-theme="dark"] .acm-lbl{fill:rgba(255,255,255,.8)}
 .vl-flat{margin:8px 0}.vl-flat li{padding-left:0}
 .ac-c1 .ac-tr{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.ac-c2 .ac-tr{grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr))}
 @media screen and (min-width:768px){.ac-soc3.hero-soc{grid-template-columns:repeat(3,minmax(0,1fr))}.ac-soc2.hero-soc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* fix18 — 18.12 Сергей, снимки с телефона «Волжской» */
+/* 1) таблица цен: значок и текст в одну строку (без тире после значка); длинный текст переносится рядом со значком, а не под ним; на телефоне цене — сколько ей нужно, тексту — остальное */
+.ac-c:has(>i){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;row-gap:2px;align-items:center}
+.ac-c:has(>i) small{grid-column:2}
+@media (max-width:767px){
+  .ac-c1 .ac-tr{grid-template-columns:minmax(0,1fr) fit-content(42%)}
+  .ac-c2 .ac-tr{grid-template-columns:minmax(min-content,1fr) auto auto;column-gap:10px}
+  .ac-c1 .ac-tr>b,.ac-c2 .ac-tr>b{white-space:normal}
+  .ac-c:has(>i){column-gap:6px}
+  .ac-c i{min-width:30px;padding:2px 5px}
+}
+@media (max-width:420px){.ac-tbl{padding:4px 8px}.ac-c{font-size:12.5px;letter-spacing:-.1px}}
+@media (max-width:359px){.ac-c2 .ac-tr{column-gap:6px}.ac-c2 .ac-tr>b{font-size:12px}}
+/* 2) карточки ровные, как объёмные кнопки: рамка светлее сверху и одинаковая слева и справа (без косого блика), плотный фон без просвечивающих полос, мягкая тень снизу */
+html:not([data-hc="1"]) .glass::after,
+html:not([data-hc="1"]) .sec:not(.sec-hero) :is(.sec-head,.svc,.step,.rev,.rsum,.cred,.cbox,.fq,.about-txt,.tf-card,.quote,.ilink,.chips li,.foot,.rate-chip)::after{
+  background:linear-gradient(180deg,rgba(255,255,255,.46),rgba(255,255,255,.16) 45%,rgba(255,255,255,.1))!important}
+html[data-theme="light"]:not([data-hc="1"]) .glass::after,
+html[data-theme="light"]:not([data-hc="1"]) .sec:not(.sec-hero) :is(.sec-head,.svc,.step,.rev,.rsum,.cred,.cbox,.fq,.about-txt,.tf-card,.quote,.ilink,.chips li,.foot,.rate-chip)::after{
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(20,40,60,.14) 50%,rgba(20,40,60,.22))!important}
+html:not([data-hc="1"]) .sec:not(.sec-hero) :is(.cbox,.svc,.step,.rev,.cred,.fq,.tf-card,.rsum){
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 55%),rgba(13,22,33,.9);box-shadow:0 6px 16px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.1)}
+html[data-theme="light"]:not([data-hc="1"]) .sec:not(.sec-hero) :is(.cbox,.svc,.step,.rev,.cred,.fq,.tf-card,.rsum){
+  background:linear-gradient(180deg,#fff,rgba(255,255,255,.94));box-shadow:0 4px 14px rgba(22,60,110,.16),inset 0 1px 0 #fff}
+/* /fix18 */
