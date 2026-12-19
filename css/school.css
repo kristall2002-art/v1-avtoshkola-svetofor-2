@@ -292,3 +292,6 @@ html:not([data-hc="1"]) .sec:not(.sec-hero) :is(.cbox,.svc,.step,.rev,.cred,.fq,
 html[data-theme="light"]:not([data-hc="1"]) .sec:not(.sec-hero) :is(.cbox,.svc,.step,.rev,.cred,.fq,.tf-card,.rsum){
   background:linear-gradient(180deg,#fff,rgba(255,255,255,.94));box-shadow:0 4px 14px rgba(22,60,110,.16),inset 0 1px 0 #fff}
 /* /fix18 */
+/* fix18b — 19.12: длинное слово в строке таблицы переносится внутри плашки, а не выходит за неё (360 px, версия для слабовидящих: «Психофизиологические» у «Автомобилиста») */
+.ac-c0 .ac-c:has(>i),.ac-c1 .ac-c:has(>i){overflow-wrap:break-word}
+/* /fix18b */
