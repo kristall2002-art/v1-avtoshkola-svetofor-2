@@ -367,10 +367,23 @@ secs.forEach(function(s){secIO.observe(s);});
 H.classList.toggle('stk-live',wide());
 function go(){ if(st.ready) return; st.ready=true; kick(900); }
 function introGone(){ return !intro||getComputedStyle(intro).display==='none'; }
-if(introGone()) go();
+function boot(){
+  if(introGone()) go();
+  else {
+    var mo=new MutationObserver(function(){ if(introGone()){ mo.disconnect(); go(); } });
+    mo.observe(intro,{attributes:true,attributeFilter:['style']});
+    setTimeout(go,7000);
+  }
+}
+/* 23.12 Сергей: «цифры сливаются». Ширина букв фиксируется в lock(); до загрузки шрифта UnbStk она меряется по узкому запасному, и широкие цифры
+   наезжают друг на друга. Ждём шрифт до первого показа (не дольше 6 с); пришёл позже — прячем и показываем заново, с верной шириной. */
+var FF=D.fonts, FT='СПЕЦПРЕДЛОЖЕНИЕ спецпредложение 0123456789 ₽';
+if(!FF||!FF.load) boot();
 else {
-  var mo=new MutationObserver(function(){ if(introGone()){ mo.disconnect(); go(); } });
-  mo.observe(intro,{attributes:true,attributeFilter:['style']});
-  setTimeout(go,7000);
+  var booted=false, start=function(){ if(!booted){ booted=true; boot(); } };
+  Promise.all(['700 26px UnbStk','400 11px UnbStk','600 13px Inter'].map(function(f){return FF.load(f,FT);})).then(function(){
+    if(booted){ if(st.ready){ pause(); kick(300); } } else start();
+  },start);
+  setTimeout(start,6000);
 }
 })();
